@@ -158,8 +158,7 @@ public class CategoriaDAO implements CrudSimpleIntarface<Categoria>{
             ps=CON.conectar().prepareStatement("SELECT nombre FROM categoria WHERE nombre=?");
             ps.setString(1, texto);
             rs=ps.executeQuery();
-            rs.last();
-            if(rs.getRow() > 0){
+            if(rs.next()){
                 resp = true;
             }
             ps.close();
